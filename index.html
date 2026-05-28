@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashwin Lal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1a1917;
+      --muted: #6b6a67;
+      --accent: #1a1917;
+      --border: #e4e2dc;
+      --tag-bg: #efefec;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(248,247,244,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* SECTIONS */
+    section { padding: 6rem 2.5rem; max-width: 780px; margin: 0 auto; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 8rem;
+      padding-bottom: 4rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.1s forwards;
+    }
+    .hero-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--muted);
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 440px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.35s forwards;
+    }
+    .hero-links {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.5s forwards;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.6rem 1.25rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border-radius: 100px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+      border: 1px solid var(--text);
+    }
+    .btn-primary:hover { background: #333; border-color: #333; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--text); }
+
+    .photo-block {
+      margin-top: 3.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.6s forwards;
+    }
+    .photo-wrap {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--tag-bg);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .photo-wrap svg { width: 52px; height: 52px; color: var(--muted); }
+    .photo-caption {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 100%; height: 1px;
+      background: var(--border);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .about-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+    .about-text strong { color: var(--text); font-weight: 500; }
+    .detail-list { list-style: none; }
+    .detail-list li {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .detail-list li:first-child { border-top: 1px solid var(--border); }
+    .detail-list .label { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.04em; }
+    .detail-list .value { color: var(--text); font-weight: 400; }
+
+    /* DSA / SKILLS */
+    .skills-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+    }
+    .skill-cell {
+      background: var(--surface);
+      padding: 1.5rem;
+    }
+    .skill-cell-title {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .skill-cell-val {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2rem;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .skill-cell-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 100px;
+      letter-spacing: 0.02em;
+    }
+
+    /* PROFILES */
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, transform 0.2s;
+      display: block;
+    }
+    .profile-card:hover { border-color: var(--text); transform: translateY(-2px); }
+    .profile-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--tag-bg);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 18px;
+    }
+    .profile-name { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .profile-handle { font-size: 0.8rem; color: var(--muted); }
+    .profile-arrow {
+      float: right;
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: -2.5rem;
+    }
+
+    /* CONTACT */
+    .contact-block {
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .contact-heading {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .contact-heading em { font-style: italic; color: var(--muted); }
+    .contact-email {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+    .contact-email a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s;
+    }
+    .contact-email a:hover { text-decoration-color: var(--text); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 100%;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      section { padding: 4rem 1.25rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#hero">Ashwin Lal</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#dsa">DSA</a></li>
+      <li><a href="#profiles">Profiles</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Computer Science student</p>
+    <h1 class="hero-name">Ashwin<br><em>Lal.</em></h1>
+    <p class="hero-desc">
+      Building a strong foundation in data structures, algorithms, and problem-solving.
+      Currently in my first year — learning fast, one problem at a time.
+    </p>
+    <div class="hero-links">
+      <a href="#profiles" class="btn btn-primary">View Profiles</a>
+      <a href="#contact" class="btn btn-outline">Say hello →</a>
+    </div>
+    <div class="photo-block">
+      <div class="photo-wrap">
+        <!-- Replace this SVG with your actual <img src="your-photo.jpg"> -->
+       <img src = "c:\Users\Ashwin\Downloads\PHOTO.jpg" style="width:100%;height:100%;object-fit:cover;">
+      
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label reveal">About</p>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>
+          I'm <strong>Ashwin Lal</strong>, a first-year Computer Science student with a genuine interest in
+          problem-solving and competitive programming. I recently completed my 12th grade and am now
+          focused on building a solid CS foundation.
+        </p>
+        <br>
+        <p>
+          My current focus is <strong>Data Structures & Algorithms</strong> — working through problems on
+          LeetCode to sharpen my thinking and prepare for technical interviews down the road.
+        </p>
+      </div>
+      <ul class="detail-list">
+        <li>
+          <span class="label">Degree</span>
+          <span class="value">B.Tech / B.E. CS</span>
+        </li>
+        <li>
+          <span class="label">Year</span>
+          <span class="value">First year</span>
+        </li>
+        <li>
+          <span class="label">Schooling</span>
+          <span class="value">12th grade (completed)</span>
+        </li>
+        <li>
+          <span class="label">Focus</span>
+          <span class="value">DSA & Algorithms</span>
+        </li>
+        <li>
+          <span class="label">Based in</span>
+          <span class="value">India</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- DSA -->
+  <section id="dsa">
+    <p class="section-label reveal">DSA & LeetCode</p>
+
+    <div class="skills-row reveal">
+      <div class="skill-cell">
+        <p class="skill-cell-title">Problems solved</p>
+        <p class="skill-cell-val">—</p>
+        <p class="skill-cell-desc">70+</p>
+      </div>
+
+      </div>
+    </div>
+
+    <p class="about-text reveal" style="margin-bottom:1.25rem;">
+      Topics I've studied and practised so far:
+    </p>
+    <div class="tags reveal">
+      <span class="tag">Arrays</span>
+      <span class="tag">Strings</span>
+      <span class="tag">Binary Search</span>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROFILES -->
+  <section id="profiles">
+    <p class="section-label reveal">Find me on</p>
+    <div class="profiles-grid reveal">
+
+      <a class="profile-card" href="https://www.linkedin.com/in/ashwin-lal-7ab0b01ba/" target="_blank" rel="noopener">
+        <div class="profile-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <p class="profile-name">LinkedIn</p>
+        <p class="profile-handle">Ashwin Lal</p>
+        <span class="profile-arrow">↗</span>
+      </a>
+
+      <a class="profile-card" href="https://leetcode.com/u/AshwinLal918/" target="_blank" rel="noopener">
+        <div class="profile-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.332-4.363c.467-.467 1.112-.662 1.824-.662s1.357.195 1.823.662l2.697 2.606"/><path d="M9 12h9.5"/></svg>
+        </div>
+        <p class="profile-name">LeetCode</p>
+        <p class="profile-handle">Ashwin Lal</p>
+        <span class="profile-arrow">↗</span>
+      </a>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-block">
+      <p class="section-label reveal">Contact</p>
+      <h2 class="contact-heading reveal">Let's<br><em>connect.</em></h2>
+      <p class="contact-email reveal">
+        Reach me at
+        <a href="mailto:ashwinlal918@gmail.com">ashwinlal918@gmail.com</a>
+      </p>
+      <div class="reveal">
+        <a href="mailto:ashwinlal918@gmail.com" class="btn btn-primary" style="display:inline-flex;">Send a message →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2025 Ashwin Lal</span>
+    <span>Built with HTML & CSS</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
